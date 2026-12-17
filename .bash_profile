@@ -10,7 +10,7 @@ declare -A _PATH=(
 
 export PATH="$PATH:$(IFS=:; echo "${_PATH[*]}")"
 
-alias date-u=date -u +'%Y-%m-%d %H:%M:%S UTC±00:00'
+alias date-u="date -u +'%Y-%m-%d %H:%M:%S UTC±00:00'"
 
 tailscale() {
   if ! type -fp tailscale > /dev/null; then
