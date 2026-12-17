@@ -1,4 +1,7 @@
-export HISTCONTROL=ignoreboth:erasedups
+HISTCONTROL=ignoreboth:erasedups
+HISTSIZE=-1
+HISTFILESIZE=-1
+shopt -s histappend
 
 declare -A _PATH=(
   [bin]="$HOME/.local/bin"
@@ -7,9 +10,7 @@ declare -A _PATH=(
 
 export PATH="$PATH:$(IFS=:; echo "${_PATH[*]}")"
 
-timestamp() {
-  date -u +'%Y-%m-%d %H:%M:%S UTC±00:00'
-}
+alias date-u=date -u +'%Y-%m-%d %H:%M:%S UTC±00:00'
 
 tailscale() {
   if ! type -fp tailscale > /dev/null; then
@@ -32,15 +33,4 @@ bun() {
     ) >&1 2>&2
   fi
   command bun "$@"
-}
-
-mkcert() {
-  if ! type -fp mkcert > /dev/null; then
-    (
-      mkdir -p "${_PATH[bin]}" && cd "${_PATH[bin]}"
-      curl -L -o mkcert https://dl.filippo.io/mkcert/latest?for=linux/arm64
-      chmod +x mkcert 2>/dev/null
-    ) >&1 2>&2
-  fi
-  command tailscale "$@"
 }
